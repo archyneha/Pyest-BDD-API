@@ -1,5 +1,5 @@
 @auth
-Feature: Auth - Log in with existing credentials
+Feature: Authentication - Log in with existing credentials
   POST /auth/login authenticates a user and returns a JWT token
 
   Background:
