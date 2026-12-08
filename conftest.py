@@ -1,8 +1,17 @@
 """Global fixtures and hooks: API client lifecycle, test-data cleanup, scenario logging."""
+import os
+import sys
+from pathlib import Path
+
 import pytest
 
-from utils.api_client import ApiClient
-from utils.log_manager import LogManager
+# pytest adds src/ itself (pytest.ini `pythonpath`); this covers running the file directly.
+ROOT = Path(__file__).resolve().parent
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from utils.api_client import ApiClient  # noqa: E402
+from utils.log_manager import LogManager  # noqa: E402
 
 log = LogManager.get_logger("tests")
 
@@ -46,3 +55,9 @@ def pytest_bdd_after_scenario(request, feature, scenario):
 # Predefined pytest-bdd hook: called automatically when a Given/When/Then step raises.
 def pytest_bdd_step_error(request, feature, scenario, step, step_func, step_func_args, exception):
     log.error("Step failed: '%s' in scenario '%s': %s", step.name, scenario.name, exception)
+
+
+# Running this file directly (VS Code "Run/Debug Python File") runs the whole suite.
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    sys.exit(pytest.main())

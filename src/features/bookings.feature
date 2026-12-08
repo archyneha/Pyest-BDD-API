@@ -6,7 +6,7 @@ Feature: Bookings - Create a booking (buy tickets)
     Given I am an authenticated user
     And an event exists with price 500 and 50 total seats
 
-  @smoke
+  @smokeonly
   Scenario: Book tickets for an existing event
     When I book 3 tickets for the event
     Then the response status code should be 201
